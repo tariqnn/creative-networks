@@ -10,6 +10,7 @@ export default function Document({ lang, fonts, children }: { lang: Lang; fonts:
   return (
     <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} className={fonts} suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="only light" />
         <script dangerouslySetInnerHTML={{ __html: boot(lang) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(lang) }} />
       </head>

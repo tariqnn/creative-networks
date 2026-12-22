@@ -6,6 +6,7 @@
   html {
     --heading: var(--font-heading), system-ui, sans-serif;
     --body: var(--font-body), system-ui, sans-serif;
+    color-scheme: only light;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
@@ -31,11 +32,11 @@
   .line { display: block; overflow: hidden; padding-bottom: .22em; margin-bottom: -.22em; }
   .line > span { display: block; animation: rise .8s cubic-bezier(.16, 1, .3, 1) both; }
 
-  .robot { position: absolute; z-index: 0; inset-inline-end: -1%; bottom: 0; width: min(50%, 88svh); aspect-ratio: 880 / 864; mix-blend-mode: multiply; }
+  .robot { position: absolute; z-index: 0; inset-inline-end: -1%; bottom: 0; width: min(50%, 88svh); aspect-ratio: 880 / 864; }
   .robot > * { position: absolute; inset: 0; width: 100%; height: 100%; }
   @media (max-width: 1023px) {
     .hero { max-height: none; min-height: max(calc(100svh - 1.5rem), 50rem); }
-    .robot { width: min(116%, 44rem); inset-inline-end: max(-38%, -9rem); bottom: -1rem; }
+    .robot { width: min(116%, 44rem); inset-inline-end: max(-47%, -11rem); bottom: -1rem; }
   }
 
   .noscroll { scrollbar-width: none; }
