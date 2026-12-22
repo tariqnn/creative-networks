@@ -1,46 +1,7 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { base } from '@/components/meta'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.creativnetworks.com'
-  
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-      alternates: {
-        languages: {
-          en: baseUrl,
-          ar: `${baseUrl}/ar`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/#services`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/#trust`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#portfolio`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/#contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-  ]
+  const alternates = { languages: { en: base, ar: `${base}/ar` } }
+  return [base, `${base}/ar`].map((url) => ({ url, lastModified: new Date(), changeFrequency: 'monthly', priority: 1, alternates }))
 }
-
-

@@ -3,119 +3,72 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-outfit: 'Outfit', sans-serif;
-    --font-rubik: 'Rubik', sans-serif;
-    --font-cairo: 'Cairo', sans-serif;
-  }
-
   html {
+    --heading: var(--font-heading), system-ui, sans-serif;
+    --body: var(--font-body), system-ui, sans-serif;
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
-
-  html[dir="rtl"] {
-    direction: rtl;
+  html[lang='ar'] {
+    --heading: var(--font-arabic), var(--font-latin), Tahoma, sans-serif;
+    --body: var(--heading);
   }
-
-  html[dir="ltr"] {
-    direction: ltr;
-  }
-
-  body {
-    @apply bg-surface text-surface-50 font-body;
-    background: #F3EDE3;
-  }
-
-  .font-arabic {
-    font-family: var(--font-cairo), 'Segoe UI', Tahoma, sans-serif;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading;
-  }
-
-  ::selection {
-    @apply bg-lime text-accent;
-  }
+  body { @apply bg-cream font-body text-ink antialiased; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  ::selection { @apply bg-ink text-lime; }
+  :focus-visible { outline: 3px solid #0B0B0B; outline-offset: 3px; box-shadow: 0 0 0 3px #C6FF00; }
 }
 
-@layer utilities {
-  .text-gradient {
-    background: linear-gradient(105deg, #0B0B0B 12%, #4F6500 68%, #8CAD00 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1400px] px-5 sm:px-10; }
+  .btn { @apply inline-flex min-h-[3.25rem] items-center justify-center rounded-full px-7 text-base font-bold transition-colors duration-200; }
+  .h2 { @apply font-heading font-black; font-size: clamp(2.6rem, 6vw, 5.25rem); line-height: .98; letter-spacing: -.03em; word-spacing: .05em; }
+  html[lang='ar'] .h2 { line-height: 1.3; letter-spacing: 0; font-size: clamp(2.2rem, 5vw, 4.4rem); }
+
+  .hero { min-height: calc(100svh - 1.5rem); max-height: 1080px; }
+  .hero-title { font-size: clamp(3.4rem, min(9.2vw, 17svh), 10rem); line-height: .9; letter-spacing: -.04em; word-spacing: .06em; }
+  html[lang='ar'] .hero-title { font-size: clamp(3rem, min(8vw, 14svh), 8rem); line-height: 1.22; letter-spacing: 0; }
+  .line { display: block; overflow: hidden; padding-bottom: .22em; margin-bottom: -.22em; }
+  .line > span { display: block; animation: rise .8s cubic-bezier(.16, 1, .3, 1) both; }
+
+  .robot { position: absolute; z-index: 0; inset-inline-end: -1%; bottom: 0; width: min(50%, 88svh); aspect-ratio: 880 / 864; mix-blend-mode: multiply; }
+  .robot > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (max-width: 1023px) {
+    .hero { max-height: none; min-height: max(calc(100svh - 1.5rem), 50rem); }
+    .robot { width: min(116%, 44rem); inset-inline-end: max(-38%, -9rem); bottom: -1rem; }
   }
 
-  .glass,
-  .liquid-glass {
-    background: rgba(255, 255, 255, 0.62);
-    border: 1px solid rgba(255, 255, 255, 0.88);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.96), 0 14px 36px rgba(11,11,11,.075);
-    -webkit-backdrop-filter: blur(14px) saturate(1.24);
-    backdrop-filter: blur(14px) saturate(1.24);
+  .noscroll { scrollbar-width: none; }
+  .noscroll::-webkit-scrollbar { display: none; }
+
+  .marquee { animation: slide 45s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  html[dir='rtl'] .marquee { animation-name: slide-rtl; }
+
+  .map text { fill: #fff; font: 600 24px var(--body); }
+  .map .home { fill: #C6FF00; font: 800 34px var(--heading); }
+  .arc { fill: none; stroke: #C6FF00; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+  @media (max-width: 640px) {
+    .map text { font-size: 38px; }
+    .map .home { font-size: 48px; }
+    .map .minor { display: none; }
   }
 
-  .glass-strong {
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(255,255,255,.94);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.96), 0 18px 44px rgba(11,11,11,.12);
-    -webkit-backdrop-filter: blur(22px) saturate(1.3);
-    backdrop-filter: blur(22px) saturate(1.3);
-  }
-
-  .glass-dark {
-    background: rgba(255,255,255,.075);
-    border: 1px solid rgba(255,255,255,.17);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 18px 46px rgba(0,0,0,.2);
-    -webkit-backdrop-filter: blur(14px) saturate(1.18);
-    backdrop-filter: blur(14px) saturate(1.18);
-  }
-
-  .liquid-nav {
-    background: rgba(243, 237, 227, .78);
-    border: 1px solid rgba(255,255,255,.88);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 38px rgba(11,11,11,.1);
-    -webkit-backdrop-filter: blur(18px) saturate(1.25);
-    backdrop-filter: blur(18px) saturate(1.25);
-  }
-
-  .liquid-rim {
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(11,11,11,.055), 0 20px 60px rgba(11,11,11,.1);
-  }
-
-  .glow-accent {
-    box-shadow: 0 0 60px -12px rgba(198, 255, 0, 0.24);
-  }
-
-  .glow-cyan {
-    box-shadow: 0 0 60px -12px rgba(198, 255, 0, 0.2);
-  }
-
-  .brand-scene canvas {
-    filter: brightness(1.42) grayscale(0.4) saturate(0.7) contrast(0.98);
-  }
-
-  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    .glass, .liquid-glass, .glass-strong, .glass-dark, .liquid-nav {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background-color: rgba(255,255,255,.92);
-    }
-    .glass-dark { background-color: #1E1E1C; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      scroll-behavior: auto !important;
-      animation-duration: .01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .01ms !important;
-    }
-  }
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease-out, transform .8s cubic-bezier(.16, 1, .3, 1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .map .arc { stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s ease-in-out; }
+  .js .map.in .arc { stroke-dashoffset: 0; }
 }
 
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+@keyframes rise { from { transform: translateY(125%); } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes slide-rtl { to { transform: translateX(50%); } }
+@keyframes pulse { from { opacity: .7; } to { opacity: 0; transform: scale(4); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .map .arc { stroke-dashoffset: 0; }
 }

@@ -44,13 +44,13 @@
    - Production optimizations
 
 4. **`app/api/contact/route.ts`** - Email form API
-   - Resend API key is hardcoded (no environment variables needed)
+   - Set the `RESEND_API_KEY` environment variable on the host
    - Sends emails to: `info@creativnetworks.com`
 
 ## Email Form Configuration
 
 The contact form is **already configured** and will work immediately:
-- **API Key**: Hardcoded in `app/api/contact/route.ts`
+- **API Key**: `RESEND_API_KEY` environment variable (never commit it)
 - **Recipient**: `info@creativnetworks.com`
 - **No environment variables needed**
 
@@ -110,7 +110,7 @@ The contact form is **already configured** and will work immediately:
 
 - [x] Server.js configured for production
 - [x] .htaccess configured for Next.js
-- [x] Email API key hardcoded (no env vars needed)
+- [x] `RESEND_API_KEY` environment variable set
 - [x] Next.js standalone output configured
 - [x] Static file caching configured
 - [x] Build script ready

@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['@splinetool/react-spline', '@splinetool/runtime'],
   // Production-safe configuration for Hostinger Node.js hosting
   // Using 'standalone' output for optimized deployment
   // No assetPrefix or basePath - Next.js serves from root path
@@ -23,6 +22,10 @@ const nextConfig = {
   // Headers for static assets (ensures proper caching)
   async headers() {
     return [
+      {
+        source: '/media/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
       {
         // Static chunks should be cached for performance
         source: '/_next/static/:path*',

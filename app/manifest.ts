@@ -4,11 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Creative Networks',
     short_name: 'Creative Networks',
-    description: 'Leading software development company and tech agency in Amman, Jordan.',
+    description: 'Websites, apps and business systems, from the Middle East to Europe.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#E8EDF1',
-    theme_color: '#E8EDF1',
+    background_color: '#F3EDE3',
+    theme_color: '#C6FF00',
     icons: [
       {
         src: '/icons/icon-192.png',

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 
+const escapeHtml = (value: unknown) =>
+  String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
@@ -37,24 +40,24 @@ export async function POST(request: NextRequest) {
     <table style="width: 100%; border-collapse: collapse;">
       <tr>
         <td style="padding: 12px 0; border-bottom: 1px solid #e0e0e0; font-weight: bold; width: 150px;">Name:</td>
-        <td style="padding: 12px 0; border-bottom: 1px solid #e0e0e0;">${name}</td>
+        <td style="padding: 12px 0; border-bottom: 1px solid #e0e0e0;">${escapeHtml(name)}</td>
       </tr>
       <tr>
         <td style="padding: 12px 0; border-bottom: 1px solid #e0e0e0; font-weight: bold;">Phone:</td>
         <td style="padding: 12px 0; border-bottom: 1px solid #e0e0e0;">
-          <a href="tel:${phone}" style="color: #00A8E8; text-decoration: none;">${phone}</a>
+          <a href="tel:${escapeHtml(phone)}" style="color: #00A8E8; text-decoration: none;">${escapeHtml(phone)}</a>
         </td>
       </tr>
       <tr>
         <td style="padding: 12px 0; border-bottom: 1px solid #e0e0e0; font-weight: bold;">Email:</td>
         <td style="padding: 12px 0; border-bottom: 1px solid #e0e0e0;">
-          <a href="mailto:${email}" style="color: #00A8E8; text-decoration: none;">${email}</a>
+          <a href="mailto:${escapeHtml(email)}" style="color: #00A8E8; text-decoration: none;">${escapeHtml(email)}</a>
         </td>
       </tr>
       ${message ? `
       <tr>
         <td style="padding: 12px 0; font-weight: bold; vertical-align: top;">Message:</td>
-        <td style="padding: 12px 0; white-space: pre-wrap;">${message}</td>
+        <td style="padding: 12px 0; white-space: pre-wrap;">${escapeHtml(message)}</td>
       </tr>
       ` : ''}
     </table>
@@ -85,9 +88,12 @@ This email was sent from the Creative Networks website contact form.
 Priority: High - Please respond promptly.
     `.trim()
 
-    // Resend API Key - configured for Hostinger deployment
-    // Using hardcoded key for easy deployment without environment variables
-    const apiKey = process.env.RESEND_API_KEY || 're_3U5fXFcd_8xpLsbbXmht3Q2RdEtqBJMrC'
+    // Set RESEND_API_KEY on the host (Vercel: Project settings, Environment Variables).
+    const apiKey = process.env.RESEND_API_KEY
+    if (!apiKey) {
+      console.error('RESEND_API_KEY is not set')
+      return NextResponse.json({ error: 'Failed to send email. Please try again later.' }, { status: 500 })
+    }
 
     // Initialize Resend with API key
     const resend = new Resend(apiKey)
