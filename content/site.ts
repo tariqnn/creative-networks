@@ -6,7 +6,7 @@ export const contactInfo = {
   tel: 'tel:+962795550073',
   whatsapp: 'https://wa.me/962795550073',
   linkedin: 'https://www.linkedin.com/company/creative-networks-services/',
-  instagram: 'https://www.instagram.com/creative_network20',
+  instagram: 'https://www.instagram.com/cre.ativenetworks/',
   facebook: 'https://www.facebook.com/share/18HhGpXZAY/',
 }
 
