@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 
 const vertex = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}'
 // The video is a dark robot on white. Brightness becomes transparency, so there is never a white box.
-const fragment = 'precision mediump float;varying vec2 v;uniform sampler2D t;void main(){float a=1.-dot(texture2D(t,v).rgb,vec3(.299,.587,.114));gl_FragColor=vec4(0,0,0,a<.02?0.:a);}'
+// A soft lime glow is painted behind it: invisible on the lime hero, but it keeps the robot visible in
+// browsers that force their own dark mode (Samsung Internet), because those recolour CSS and leave pictures alone.
+const fragment = 'precision mediump float;varying vec2 v;uniform sampler2D t;void main(){float a=1.-dot(texture2D(t,v).rgb,vec3(.299,.587,.114));a=a<.02?0.:a;float g=1.-smoothstep(.27,.49,distance(v,vec2(.5,.55)));gl_FragColor=vec4(vec3(.7765,1.,0.)*g*(1.-a),a+g*(1.-a));}'
 
 function painter(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false })
@@ -85,7 +87,7 @@ export default function Robot() {
   return (
     <div aria-hidden="true" className="robot">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/media/robot-cut.webp" alt="" width={880} height={864} fetchPriority="high" className={ready ? 'opacity-0' : ''} />
+      <img src="/media/robot-glow.webp" alt="" width={880} height={864} fetchPriority="high" className={ready ? 'opacity-0' : ''} />
       <canvas ref={canvas} width={880} height={864} className={ready ? '' : 'opacity-0'} />
     </div>
   )
