@@ -117,7 +117,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <section className="pb-20 sm:pb-28">
           <div className="wrap">
             <h2 className="h2 reveal">{t.film.title}</h2>
-            <div className="reveal mt-10"><Film src="/media/company-2027.mp4" poster="/media/company-2027.webp" loop="/media/company-2027-loop.mp4" label={t.film.play} /></div>
+            <div className="reveal mt-10"><Film src="/media/company-film.mp4" poster="/media/company-2027.webp" loop="/media/company-2027-loop.mp4" label={t.film.play} /></div>
           </div>
         </section>
 
