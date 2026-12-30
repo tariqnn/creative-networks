@@ -19,30 +19,30 @@ export default function Work({ t, lang }: { t: Copy['work']; lang: Lang }) {
       <div className="wrap">
         <h2 className="h2 reveal">{t.title}</h2>
 
-        <article className="reveal mt-12 overflow-hidden rounded-[2rem] bg-ink text-white sm:rounded-[2.5rem]">
+        <article className="reveal mt-12 overflow-hidden rounded-[2rem] bg-[#0A4FB8] text-white sm:rounded-[2.5rem]">
           <div className="grid gap-12 p-6 sm:p-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-10 lg:pe-0">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/media/stadhub-logo.webp" alt="" width={64} height={64} loading="lazy" className="h-16 w-16" />
-              <p className="mt-6 font-semibold text-lime">{a.label}</p>
+              <img src="/media/stadhub-blue-logo.webp" alt="" width={64} height={64} loading="lazy" className="h-16 w-16 rounded-2xl ring-1 ring-white/25" />
+              <p className="mt-6 font-semibold text-[#CDFB3C]">{a.label}</p>
               <h3 className="mt-2 font-heading text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl rtl:leading-[1.25] rtl:tracking-normal">{a.title}</h3>
               <p className="mt-5 text-lg leading-relaxed text-white/75">{a.text}</p>
               <ul className="mt-6 space-y-3">
                 {a.points.map((p) => (
-                  <li key={p} className="flex gap-3"><span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-sm bg-lime" />{p}</li>
+                  <li key={p} className="flex gap-3"><span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-sm bg-[#CDFB3C]" />{p}</li>
                 ))}
               </ul>
-              <a href="#contact" className="btn mt-8 bg-lime text-ink hover:bg-white">{a.demo}</a>
+              <a href="#contact" className="btn mt-8 bg-[#CDFB3C] text-ink hover:bg-white">{a.demo}</a>
             </div>
             <div className="relative self-center pb-10 lg:pb-14">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/media/stadhub-dash-${lang}.webp`} alt={a.dashAlt} width={1440} height={900} loading="lazy" className="w-full rounded-2xl shadow-[0_0_120px_-20px_rgba(198,255,0,.45)] lg:rounded-e-none" />
-              <Phone src={`/media/stadhub-parent-${lang}.webp`} alt={a.phoneAlt} className="absolute bottom-0 start-4 w-[24%] sm:start-8 lg:-start-6" />
+              <img src={`/media/stadhub-blue-dash-${lang}.webp`} alt={a.dashAlt} width={1440} height={900} loading="lazy" className="w-full rounded-2xl shadow-[0_0_120px_-20px_rgba(7,27,61,.7)] lg:rounded-e-none" />
+              <Phone src={`/media/stadhub-blue-parent-${lang}.webp`} alt={a.phoneAlt} className="absolute bottom-0 start-4 w-[24%] sm:start-8 lg:-start-6" />
               <p className="absolute bottom-0 end-0 text-sm text-white/60 lg:end-8">{t.demo}</p>
             </div>
           </div>
           <div className="px-3 pb-3 sm:px-12 sm:pb-12">
-            <Film src={`/media/stadhub-${lang}.mp4`} poster={`/media/stadhub-${lang}.webp`} label={a.film} />
+            <Film src={`/media/stadhub-blue-${lang}.mp4`} poster={`/media/stadhub-blue-${lang}.webp`} label={a.film} />
           </div>
         </article>
 
