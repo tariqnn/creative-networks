@@ -42,15 +42,15 @@ const en = {
   work: {
     title: 'Work you can look at.',
     demo: 'Screens show demo data',
-    academa: {
+    stadhub: {
       label: 'Our own product',
-      title: 'Academa runs the whole sports academy.',
+      title: 'StadHub runs the whole sports academy.',
       text: 'Registrations, payments, attendance, coaches and parents in one place, with a built-in AI assistant. We designed it, built it and keep improving it.',
       points: ['Photograph a paper list and the AI types it in', 'Separate apps for coaches and parents', 'English, Italian, German and Arabic'],
-      film: 'Watch the Academa film',
+      film: 'Watch the StadHub film',
       demo: 'Ask for a demo',
-      dashAlt: 'Academa dashboard with students, revenue, fees and attendance',
-      phoneAlt: 'Academa parent app with the next training and attendance',
+      dashAlt: 'StadHub dashboard with students, revenue, fees and attendance',
+      phoneAlt: 'StadHub parent app with the next training and attendance',
     },
     infinity: {
       label: 'Sports facility, app and system',
@@ -153,15 +153,15 @@ const ar: Copy = {
   work: {
     title: 'أعمال تراها بنفسك.',
     demo: 'الشاشات تعرض بيانات تجريبية',
-    academa: {
+    stadhub: {
       label: 'منتج من تطويرنا',
-      title: 'Academa تدير الأكاديمية الرياضية كاملة.',
-      text: 'التسجيل والمدفوعات والحضور والمدربون وأولياء الأمور في مكان واحد، مع مساعد ذكي مدمج. صممناها وبنيناها ونواصل تطويرها.',
+      title: 'StadHub يدير الأكاديمية الرياضية كاملة.',
+      text: 'التسجيل والمدفوعات والحضور والمدربون وأولياء الأمور في مكان واحد، مع مساعد ذكي مدمج. صممناه وبنيناه ونواصل تطويره.',
       points: ['صوّر قائمة ورقية والذكاء الاصطناعي يدخلها عنك', 'تطبيق للمدربين وآخر لأولياء الأمور', 'بالعربية والإنجليزية والإيطالية والألمانية'],
-      film: 'شاهد فيلم Academa',
+      film: 'شاهد فيلم StadHub',
       demo: 'اطلب عرضًا تجريبيًا',
-      dashAlt: 'لوحة Academa وتظهر الطلاب والإيرادات والرسوم والحضور',
-      phoneAlt: 'تطبيق أولياء الأمور في Academa ويظهر التدريب القادم والحضور',
+      dashAlt: 'لوحة StadHub وتظهر الطلاب والإيرادات والرسوم والحضور',
+      phoneAlt: 'تطبيق أولياء الأمور في StadHub ويظهر التدريب القادم والحضور',
     },
     infinity: {
       label: 'تطبيق ونظام لمنشأة رياضية',

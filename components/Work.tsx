@@ -12,7 +12,7 @@ function Phone({ src, alt, className = '', height = 1126 }: { src: string; alt: 
 }
 
 export default function Work({ t, lang }: { t: Copy['work']; lang: Lang }) {
-  const a = t.academa
+  const a = t.stadhub
   const f = t.infinity
   return (
     <section id="work" className="py-20 sm:py-28">
@@ -23,7 +23,7 @@ export default function Work({ t, lang }: { t: Copy['work']; lang: Lang }) {
           <div className="grid gap-12 p-6 sm:p-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-10 lg:pe-0">
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/media/academa-logo.webp" alt="" width={64} height={64} loading="lazy" className="h-16 w-16" />
+              <img src="/media/stadhub-logo.webp" alt="" width={64} height={64} loading="lazy" className="h-16 w-16" />
               <p className="mt-6 font-semibold text-lime">{a.label}</p>
               <h3 className="mt-2 font-heading text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl rtl:leading-[1.25] rtl:tracking-normal">{a.title}</h3>
               <p className="mt-5 text-lg leading-relaxed text-white/75">{a.text}</p>
@@ -36,13 +36,13 @@ export default function Work({ t, lang }: { t: Copy['work']; lang: Lang }) {
             </div>
             <div className="relative self-center pb-10 lg:pb-14">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/media/academa-dash-${lang}.webp`} alt={a.dashAlt} width={1440} height={900} loading="lazy" className="w-full rounded-2xl shadow-[0_0_120px_-20px_rgba(198,255,0,.45)] lg:rounded-e-none" />
-              <Phone src={`/media/academa-parent-${lang}.webp`} alt={a.phoneAlt} className="absolute bottom-0 start-4 w-[24%] sm:start-8 lg:-start-6" />
+              <img src={`/media/stadhub-dash-${lang}.webp`} alt={a.dashAlt} width={1440} height={900} loading="lazy" className="w-full rounded-2xl shadow-[0_0_120px_-20px_rgba(198,255,0,.45)] lg:rounded-e-none" />
+              <Phone src={`/media/stadhub-parent-${lang}.webp`} alt={a.phoneAlt} className="absolute bottom-0 start-4 w-[24%] sm:start-8 lg:-start-6" />
               <p className="absolute bottom-0 end-0 text-sm text-white/60 lg:end-8">{t.demo}</p>
             </div>
           </div>
           <div className="px-3 pb-3 sm:px-12 sm:pb-12">
-            <Film src={`/media/academa-${lang}.mp4`} poster={`/media/academa-${lang}.webp`} label={a.film} />
+            <Film src={`/media/stadhub-${lang}.mp4`} poster={`/media/stadhub-${lang}.webp`} label={a.film} />
           </div>
         </article>
 
