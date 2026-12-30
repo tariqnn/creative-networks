@@ -42,7 +42,11 @@ export default function Work({ t, lang }: { t: Copy['work']; lang: Lang }) {
             </div>
           </div>
           <div className="px-3 pb-3 sm:px-12 sm:pb-12">
-            <Film src={`/media/stadhub-blue-${lang}.mp4`} poster={`/media/stadhub-blue-${lang}.webp`} label={a.film} />
+            <Film src={`/media/stadhub-play-${lang}.mp4`} poster={`/media/stadhub-play-${lang}.webp`} loop={`/media/stadhub-play-${lang}-loop.mp4`} label={a.film} />
+            <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2 px-3 sm:px-0">
+              <a href={`/media/stadhub-guide-${lang}.mp4`} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center font-bold underline decoration-[#CDFB3C] decoration-2 underline-offset-4">{a.guide}</a>
+              <a href={`/media/stadhub-intro-${lang}.pdf`} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center font-bold underline decoration-[#CDFB3C] decoration-2 underline-offset-4">{a.pdf}</a>
+            </div>
           </div>
         </article>
 
