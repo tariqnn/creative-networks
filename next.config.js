@@ -19,9 +19,18 @@ const nextConfig = {
   poweredByHeader: false,
   generateEtags: true,
   
+  // Client guide page (static files in public/infinity-guide)
+  async rewrites() {
+    return [{ source: '/infinity-guide', destination: '/infinity-guide/index.html' }]
+  },
+
   // Headers for static assets (ensures proper caching)
   async headers() {
     return [
+      {
+        source: '/infinity-guide/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
       {
         source: '/media/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
