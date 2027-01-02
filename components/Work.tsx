@@ -50,7 +50,8 @@ export default function Work({ t, lang }: { t: Copy['work']; lang: Lang }) {
           </div>
         </article>
 
-        <article className="reveal mt-6 grid items-center gap-10 overflow-hidden rounded-[2rem] bg-lime px-6 pt-10 text-ink sm:rounded-[2.5rem] sm:px-12 sm:pt-14 lg:grid-cols-[.8fr_1.2fr]">
+        <article id="infinity" className="reveal mt-6 scroll-mt-24 overflow-hidden rounded-[2rem] bg-lime text-ink sm:rounded-[2.5rem]">
+          <div className="grid items-center gap-10 overflow-hidden px-6 pt-10 sm:px-12 sm:pt-14 lg:grid-cols-[.8fr_1.2fr]">
           <div className="lg:pb-14">
             <p className="font-semibold">{f.label}</p>
             <h3 className="mt-2 font-heading text-4xl font-black leading-[1.02] tracking-tight sm:text-6xl">{f.title}</h3>
@@ -61,6 +62,14 @@ export default function Work({ t, lang }: { t: Copy['work']; lang: Lang }) {
             <Phone src="/media/app-recap_dark.webp" alt={f.alts[1]} className="mt-16 w-[30%]" />
             <Phone src="/media/app-family_home.webp" alt={f.alts[0]} className="w-[34%]" />
             <Phone src="/media/app-coach_today.webp" alt={f.alts[2]} className="mt-24 w-[30%]" />
+          </div>
+          </div>
+          <div className="relative bg-ink px-3 pb-3 pt-10 text-white sm:px-12 sm:pb-12">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-3 sm:px-0">
+              <p className="max-w-2xl font-heading text-2xl font-extrabold leading-snug sm:text-3xl">{f.website}</p>
+              <a href="https://infinitysportsjo.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold underline decoration-lime decoration-2 underline-offset-4">{f.visit}</a>
+            </div>
+            <Film src="/media/infinity-website.mp4" poster="/media/infinity-website.webp" loop="/media/infinity-website-loop.mp4" label={f.film} />
           </div>
         </article>
 
